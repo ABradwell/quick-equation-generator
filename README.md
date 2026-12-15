@@ -101,6 +101,26 @@ generates code in every language, and reproduces a known reference value from it
 Equations were selected with reference to [physics.info](https://physics.info/equations/) and
 standard astrodynamics texts.
 
+## Satellite tracking (v2)
+
+`/tracking/` is a second page for tracking satellites from the ground. It walks the pipeline a
+ground station runs, in order: read the orbit from a TLE or OMM record, propagate it (mean
+anomaly, Kepler's equation, J₂ drift), rotate into Earth-fixed coordinates with sidereal time,
+place the station on the WGS 84 ellipsoid, compute azimuth, elevation and range, work out
+coverage and pass length, then correct for Doppler, mount speed and refraction.
+
+Each of the 24 equations has a small animated diagram showing where it sits in the geometry, a
+note on how trackers use it, an editable worked example, and **Open in converter**, which loads
+it into the main page (with its example values) to generate code. Angles are in radians; type
+`51.64*pi/180` to enter degrees.
+
+Equations live in `src/lib/tracking/data.ts` and diagrams in `src/lib/tracking/diagrams.ts`.
+`test/tracking.test.ts` applies the notebook's checks (parse, visual editor round trip, code
+generation, a known reference value per entry) and checks that every diagram renders. The page
+lists its sources: Vallado et al.'s _Revisiting Spacetrack Report #3_ (SGP4), CelesTrak's notes
+on the move from TLE to OMM, Vallado's _Fundamentals of Astrodynamics_, the GENSO pass-geometry
+notes, the PREDICT manual and Bennett's refraction formula.
+
 ## Install as an app
 
 The app is a Progressive Web App, so it can be installed and used offline. In Chrome or Edge,
@@ -143,6 +163,8 @@ src/
   lib/editor/                visual editor: model, latex, tree, view, palette, util
   lib/notebook/              physics notebook: equation data, search, panel
   lib/install.ts             service worker registration and the install-app overlay
+  lib/tracking/              satellite tracking page: equation data and SVG diagrams
+  tracking.ts                satellite tracking page wiring (public/tracking/index.html)
   lib/generators/*.ts        AST → Python / TypeScript / Go / Rust / Java
 docs/AST.md                  AST format shared by all of the above
 docs/EDITOR.md               visual editor design

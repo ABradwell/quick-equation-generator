@@ -11,6 +11,7 @@ import { createPalette } from './lib/editor/palette.ts';
 import { isIncomplete } from './lib/editor/util.ts';
 import { createGraph, createContour, iterationCost, fmtValue } from './lib/graph.ts';
 import { NOTEBOOK_ENTRIES } from './lib/notebook/data.ts';
+import { TRACKING_ENTRIES } from './lib/tracking/data.ts';
 import { createNotebook } from './lib/notebook/view.ts';
 import type { Notebook } from './lib/notebook/view.ts';
 import { registerServiceWorker, setupInstall } from './lib/install.ts';
@@ -404,7 +405,9 @@ function setLang(key: LangKey): void {
 /** Doc comment inputs: the equation, plus notebook details only while the editor matches an entry exactly. */
 function genMeta(): GenMeta {
   const source = currentText();
-  const entry = NOTEBOOK_ENTRIES.find((e) => e.src === source);
+  const entry =
+    NOTEBOOK_ENTRIES.find((e) => e.src === source) ??
+    TRACKING_ENTRIES.find((e) => e.src === source);
   if (!entry) return { source };
   const { title, about, vars, example, expect, exampleNote, constants } = entry;
   return { source, title, about, vars, example, expect, exampleNote, constants };
@@ -890,8 +893,27 @@ notebook = createNotebook(els.notebook, {
 
 renderTabs();
 renderExamples();
+/** An equation linked from another page as `/?eq=<source>&v=<JSON of Evaluate inputs>`. */
+function readLink(): string | null {
+  const params = new URLSearchParams(location.search);
+  const src = params.get('eq')?.trim();
+  if (!src) return null;
+  try {
+    const values: unknown = JSON.parse(params.get('v') ?? '{}');
+    if (values && typeof values === 'object') {
+      for (const [name, value] of Object.entries(values)) {
+        if (typeof value === 'string') evalValues.set(name, value);
+      }
+    }
+  } catch {
+    // bad inputs: load the equation without them
+  }
+  history.replaceState(null, '', location.pathname + location.hash);
+  return src;
+}
+
 {
-  const start = state.history[0] ?? DEFAULT_EQUATION;
+  const start = readLink() ?? state.history[0] ?? DEFAULT_EQUATION;
   els.input.value = start;
   if (state.mode === 'visual' && !loadVisual(start)) state.mode = 'text';
   applyMode(state.mode, false);

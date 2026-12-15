@@ -5,8 +5,16 @@
 // is served instead. The page posts the URLs it has already loaded (see src/lib/install.ts),
 // so the whole app is cached after the first visit, not only what the worker saw itself.
 
-const CACHE = 'equation-converter-v1';
-const SHELL = ['/', '/style.css', '/app.js', '/manifest.webmanifest', '/icons/icon.svg'];
+const CACHE = 'equation-converter-v2';
+const SHELL = [
+  '/',
+  '/style.css',
+  '/app.js',
+  '/tracking/',
+  '/tracking.js',
+  '/manifest.webmanifest',
+  '/icons/icon.svg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
