@@ -165,4 +165,5 @@ test/.tmp/
 
 # Compiled from src/ by `pnpm build`
 public/app.js
+public/tracking.js
 public/lib/

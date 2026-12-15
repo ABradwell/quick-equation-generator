@@ -2,4 +2,5 @@ node_modules/
 pnpm-lock.yaml
 test/.tmp/
 public/app.js
+public/tracking.js
 public/lib/
