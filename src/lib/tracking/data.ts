@@ -13,6 +13,7 @@
 // - Eccentricity is `ecc`, because `e` always means Euler's number.
 
 import type { NotebookEntry } from '../notebook/data.ts';
+import type { TermId } from './glossary.ts';
 
 /** Which picture explains the entry. Drawn by src/lib/tracking/diagrams.ts. */
 export type DiagramId =
@@ -40,6 +41,8 @@ export interface TrackingEntry extends NotebookEntry {
   /** Unit of the result, shown next to it. */
   unit: string;
   diagram: DiagramId;
+  /** Words a newcomer needs explained, in the order they meet them (see glossary.ts). */
+  terms: TermId[];
   /** One line under the diagram saying what to look at. */
   caption: string;
 }
@@ -83,6 +86,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 6.7958e6,
         exampleNote: 'the ISS, about 15.5 revolutions a day',
         unit: 'm',
+        terms: ['tle', 'omm', 'mean-motion', 'semi-major-axis', 'mu', 'period', 'leo'],
         diagram: 'orbit-size',
         caption: 'Faster mean motion means a smaller orbit. The dashed line is a.',
       },
@@ -98,6 +102,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 4.1427e5,
         exampleNote: 'the ISS',
         unit: 'm',
+        terms: ['perigee', 'altitude', 'eccentricity', 'focus', 'semi-major-axis'],
         diagram: 'apsides',
         caption: 'Perigee is the point of the ellipse closest to Earth’s centre (the focus).',
       },
@@ -113,6 +118,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 3.9295e7,
         exampleNote: 'a Molniya orbit, 12-hour period',
         unit: 'm',
+        terms: ['apogee', 'molniya', 'eccentricity', 'ellipse', 'focus'],
         diagram: 'apsides',
         caption: 'Apogee is the far end of the ellipse, on the other side of the empty focus.',
       },
@@ -138,6 +144,7 @@ export const TRACKING: TrackingStage[] = [
         expect: PI / 2,
         exampleNote: 'a quarter of an ISS orbit later',
         unit: 'rad',
+        terms: ['epoch', 'propagation', 'anomaly', 'mean-anomaly', 'mean-motion', 'radian', 'sgp4'],
         diagram: 'mean-anomaly',
         caption: 'M sweeps a circle at constant speed, like a clock hand.',
       },
@@ -153,6 +160,13 @@ export const TRACKING: TrackingStage[] = [
         tol: 1e-4,
         exampleNote: 'Newton solution 1.0886 rad',
         unit: 'rad',
+        terms: [
+          'kepler-equation',
+          'mean-anomaly',
+          'eccentric-anomaly',
+          'auxiliary-circle',
+          'eccentricity',
+        ],
         diagram: 'kepler',
         caption:
           'E is measured at the centre of the circle that wraps the ellipse. Drop the satellite straight up onto the circle to find it.',
@@ -169,6 +183,7 @@ export const TRACKING: TrackingStage[] = [
         exampleNote:
           'continuing the Kepler example; the series ν ≈ M + 2e sin M + 1.25e² sin 2M agrees',
         unit: 'rad',
+        terms: ['true-anomaly', 'eccentric-anomaly', 'perigee', 'focus'],
         diagram: 'anomalies',
         caption:
           'ν is measured at Earth (the focus), E at the centre. They agree only at perigee and apogee.',
@@ -184,6 +199,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 4.5673e7,
         exampleNote: 'Molniya at apogee',
         unit: 'm',
+        terms: ['eccentric-anomaly', 'semi-major-axis', 'eccentricity', 'apogee'],
         diagram: 'anomalies',
         caption: 'The radius line runs from Earth to the satellite.',
       },
@@ -205,6 +221,15 @@ export const TRACKING: TrackingStage[] = [
         tol: 3e-3,
         exampleNote: 'sun-synchronous at 700 km: one turn per year',
         unit: 'rad/s',
+        terms: [
+          'perturbation',
+          'j2',
+          'nodal-regression',
+          'orbit-plane',
+          'ascending-node',
+          'inclination',
+          'sun-synchronous',
+        ],
         diagram: 'nodal',
         caption:
           'Seen from above the pole, the orbit plane slowly turns. Dots mark the ascending node.',
@@ -227,6 +252,13 @@ export const TRACKING: TrackingStage[] = [
         tol: 5e-3,
         exampleNote: 'the ISS: about 3.7° a day',
         unit: 'rad/s',
+        terms: [
+          'apsidal-precession',
+          'argument-of-perigee',
+          'j2',
+          'critical-inclination',
+          'molniya',
+        ],
         diagram: 'apsidal',
         caption: 'The ellipse turns in its own plane, carrying perigee with it.',
       },
@@ -249,6 +281,17 @@ export const TRACKING: TrackingStage[] = [
         tol: 1e-5,
         exampleNote: '1992-08-20 12:14 UT1 (Vallado example 3-5)',
         unit: '°',
+        terms: [
+          'frame',
+          'inertial-frame',
+          'teme',
+          'ecef',
+          'vernal-equinox',
+          'sidereal-time',
+          'gmst',
+          'julian-date',
+          'ut1',
+        ],
         diagram: 'gmst',
         caption: 'The equinox direction ♈ stays fixed in space while Greenwich turns with Earth.',
       },
@@ -263,6 +306,13 @@ export const TRACKING: TrackingStage[] = [
         expect: 51.64 * DEG,
         exampleNote: 'the ISS at its northernmost point',
         unit: 'rad',
+        terms: [
+          'ground-track',
+          'sub-satellite-point',
+          'lat-lon',
+          'inclination',
+          'argument-of-latitude',
+        ],
         diagram: 'ground-track',
         caption:
           'The ground track weaves between ±i. Each orbit lands further west as Earth turns.',
@@ -283,6 +333,14 @@ export const TRACKING: TrackingStage[] = [
         expect: (-3 * PI) / 4,
         exampleNote: '90° past the node, node at RA 180°, GMST 45°: 135° W',
         unit: 'rad',
+        terms: [
+          'sub-satellite-point',
+          'lat-lon',
+          'raan',
+          'right-ascension',
+          'argument-of-latitude',
+          'gmst',
+        ],
         diagram: 'ground-track',
         caption:
           'Longitude comes from where the orbit points in space minus how far Earth has turned.',
@@ -307,6 +365,7 @@ export const TRACKING: TrackingStage[] = [
         tol: 1e-8,
         exampleNote: 'at the pole, a/√(1 − e²)',
         unit: 'm',
+        terms: ['wgs84', 'ellipsoid', 'geodetic-latitude', 'prime-vertical'],
         diagram: 'ellipsoid',
         caption: 'The local vertical (normal) misses Earth’s centre. N is its length to the axis.',
       },
@@ -323,6 +382,7 @@ export const TRACKING: TrackingStage[] = [
         tol: 1e-9,
         exampleNote: 'equator at Greenwich',
         unit: 'm',
+        terms: ['ecef', 'geodetic-latitude', 'lat-lon', 'altitude', 'range-vector'],
         diagram: 'ellipsoid',
         caption: 'x and y come from the horizontal reach (N + h) cos φ.',
       },
@@ -339,6 +399,7 @@ export const TRACKING: TrackingStage[] = [
         tol: 1e-9,
         exampleNote: 'north pole: the polar radius b',
         unit: 'm',
+        terms: ['ecef', 'wgs84', 'ellipsoid'],
         diagram: 'ellipsoid',
         caption: 'z is the height of the point above the equatorial plane.',
       },
@@ -360,6 +421,7 @@ export const TRACKING: TrackingStage[] = [
         expect: (3 * PI) / 4,
         exampleNote: 'south-east, 135°',
         unit: 'rad',
+        terms: ['topocentric', 'enu', 'range-vector', 'azimuth', 'look-angles', 'sky-plot'],
         diagram: 'sky',
         caption:
           'Sky plot: north up, horizon at the rim, zenith in the middle. Azimuth is the bearing.',
@@ -379,6 +441,7 @@ export const TRACKING: TrackingStage[] = [
         expect: PI / 4,
         exampleNote: 'halfway up the sky, 45°',
         unit: 'rad',
+        terms: ['elevation', 'horizon', 'enu', 'elevation-mask', 'sky-plot'],
         diagram: 'sky',
         caption: 'Elevation is the distance in from the rim of the sky plot.',
       },
@@ -394,6 +457,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 2.3175e6,
         exampleNote: 'the ISS on the horizon, about 2,300 km',
         unit: 'm',
+        terms: ['slant-range', 'elevation', 'horizon', 'altitude'],
         diagram: 'slant',
         caption:
           'Earth’s centre, the station and the satellite form a triangle. Lower elevation, longer side.',
@@ -410,6 +474,7 @@ export const TRACKING: TrackingStage[] = [
         expect: PI / 2,
         exampleNote: 'directly overhead',
         unit: 'rad',
+        terms: ['elevation', 'slant-range', 'horizon'],
         diagram: 'slant',
         caption: 'Law of cosines on the Earth–station–satellite triangle.',
       },
@@ -432,6 +497,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 81.3 * DEG,
         exampleNote: 'GEO sees out to 81.3° from its sub-point',
         unit: 'rad',
+        terms: ['footprint', 'central-angle', 'elevation-mask', 'sub-satellite-point', 'leo'],
         diagram: 'footprint',
         caption: 'The footprint: everywhere inside the circle sees the satellite above the mask.',
       },
@@ -446,6 +512,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 379.07,
         exampleNote: 'the ISS with a 10° mask (λc = 12.24°): about 6⅓ minutes',
         unit: 's',
+        terms: ['pass', 'aos-los', 'central-angle', 'period'],
         diagram: 'pass',
         caption:
           'The satellite crosses the footprint along the widest line, a 2λ slice of its orbit.',
@@ -472,6 +539,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 10206,
         exampleNote: 'UHF CubeSat beacon, coming towards you',
         unit: 'Hz',
+        terms: ['doppler', 'range-rate', 'pass'],
         diagram: 'doppler',
         caption:
           'Frequency is high while it approaches, crosses zero at closest approach, then drops.',
@@ -487,6 +555,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 1.076 * DEG,
         exampleNote: 'the ISS straight overhead, about 1.08°/s',
         unit: 'rad/s',
+        terms: ['angular-rate', 'az-el-mount', 'slant-range', 'horizon'],
         diagram: 'rate',
         caption: 'The same speed sweeps a bigger angle when the satellite is closer.',
       },
@@ -501,6 +570,7 @@ export const TRACKING: TrackingStage[] = [
         expect: 34.48,
         exampleNote: 'on the horizon, about 34′',
         unit: '′',
+        terms: ['refraction', 'elevation', 'arcminute'],
         diagram: 'refraction',
         caption: 'Light bends as it enters denser air, so the satellite looks higher than it is.',
       },
