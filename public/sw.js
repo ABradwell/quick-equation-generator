@@ -5,13 +5,15 @@
 // is served instead. The page posts the URLs it has already loaded (see src/lib/install.ts),
 // so the whole app is cached after the first visit, not only what the worker saw itself.
 
-const CACHE = 'equation-converter-v3';
+const CACHE = 'equation-converter-v4';
 const SHELL = [
   '/',
   '/style.css',
   '/app.js',
   '/tracking/',
   '/tracking.js',
+  '/recon/',
+  '/recon.js',
   '/manifest.webmanifest',
   '/icons/icon.svg',
 ];

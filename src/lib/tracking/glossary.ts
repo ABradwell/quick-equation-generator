@@ -439,11 +439,186 @@ export const GLOSSARY = {
     aka: '′',
     plain: 'One sixtieth of a degree. The Moon is about 30 arcminutes wide.',
   },
+
+  // ----------------------------------------------------- reconnaissance page
+  reconnaissance: {
+    term: 'Reconnaissance satellite',
+    aka: 'spy satellite',
+    plain:
+      'A satellite that gathers intelligence: pictures, radar images, intercepted radio signals or missile launch warnings. In the US the National Reconnaissance Office (NRO) builds and runs them.',
+  },
+  phenomenology: {
+    term: 'Phenomenology',
+    plain:
+      'Intelligence jargon for the kind of physical signal a sensor collects: visible light, infrared heat, radar echoes or radio emissions. Each needs a different orbit and instrument.',
+  },
+  imint: {
+    term: 'IMINT and SIGINT',
+    plain:
+      'Imagery intelligence (pictures, from cameras or radar) and signals intelligence (listening to radios, radars and data links).',
+  },
+  'electro-optical': {
+    term: 'Electro-optical (EO) imaging',
+    plain:
+      'A telescope and digital camera, like a very large photo camera. Needs daylight and clear skies, unlike radar.',
+  },
+  aperture: {
+    term: 'Aperture',
+    aka: 'D',
+    plain:
+      'The diameter of the main mirror or antenna. Bigger apertures collect more light and see finer detail.',
+  },
+  wavelength: {
+    term: 'Wavelength',
+    aka: 'λ',
+    plain:
+      'The length of one wave of light or radio. Visible light is about 0.5 micrometres; radar is centimetres; radio can be metres. Longer waves blur more for the same aperture.',
+  },
+  'diffraction-limit': {
+    term: 'Diffraction limit',
+    plain:
+      'The sharpest detail any optical system can resolve, set by wave physics: about 1.22 × wavelength ÷ aperture, as an angle. No amount of better electronics gets past it; only a bigger mirror or a closer orbit does.',
+  },
+  gsd: {
+    term: 'Ground sample distance',
+    aka: 'GSD, resolution',
+    plain:
+      'The size of the patch of ground one image pixel covers. “30 cm imagery” means each pixel spans about 30 × 30 cm.',
+  },
+  'focal-length': {
+    term: 'Focal length and pixel pitch',
+    aka: 'f, p',
+    plain:
+      'Focal length is how strongly the telescope magnifies (longer = more zoom). Pixel pitch is the size of one detector pixel. Together with altitude they set the GSD.',
+  },
+  nadir: {
+    term: 'Nadir and off-nadir',
+    plain:
+      'Nadir is straight down from the satellite. Off-nadir means looking sideways at an angle, which reaches more places but blurs and stretches the image.',
+  },
+  swath: {
+    term: 'Swath',
+    plain: 'The width of the strip of ground an imager covers as the satellite flies over.',
+  },
+  vleo: {
+    term: 'Very low Earth orbit',
+    aka: 'VLEO',
+    plain:
+      'Orbits below about 450 km. Closer means sharper images from a smaller telescope, but the thin air there drags the satellite down, so it needs thrust or it falls within months.',
+  },
+  drag: {
+    term: 'Atmospheric drag',
+    aka: 'C_D, drag coefficient',
+    plain:
+      'The faint push of the upper atmosphere against a satellite moving at 7.7 km/s. The drag coefficient (about 2.2 for satellites) describes how “draggy” its shape is.',
+  },
+  'scale-height': {
+    term: 'Density and scale height',
+    aka: 'ρ, H',
+    plain:
+      'Air density (ρ, kg per cubic metre) falls roughly exponentially with height. The scale height H is how far you climb for it to drop by a factor of e (about 2.7).',
+  },
+  'solar-cycle': {
+    term: 'Solar cycle',
+    plain:
+      'The Sun’s 11-year swing in activity. At solar maximum the upper atmosphere heats and swells, multiplying drag on low satellites several times over.',
+  },
+  'delta-v': {
+    term: 'Delta-v',
+    aka: 'Δv',
+    plain:
+      'The total change in speed a spacecraft’s engines must provide for a manoeuvre. It is the currency of spaceflight: fuel buys delta-v.',
+  },
+  revisit: {
+    term: 'Revisit time',
+    plain:
+      'How long until a satellite (or constellation) can look at the same place again. Short revisit means you notice change quickly.',
+  },
+  constellation: {
+    term: 'Proliferated constellation',
+    plain:
+      'Many smaller, cheaper satellites working together instead of a few large ones. More satellites means more frequent looks and no single point of failure. The NRO has launched over 200 for its proliferated architecture since 2024.',
+  },
+  agility: {
+    term: 'Agility',
+    plain:
+      'How quickly a satellite can swing its camera to point at a new target. Agile satellites look sideways to reach places off their ground track.',
+  },
+  'repeat-ground-track': {
+    term: 'Repeat ground track',
+    plain:
+      'An orbit whose ground track exactly repeats after a whole number of days, so the same spots are seen from the same angle again and again.',
+  },
+  sar: {
+    term: 'Synthetic aperture radar',
+    aka: 'SAR',
+    plain:
+      'A radar that builds an image from echoes it sends itself, so it works at night and through cloud. By recording echoes along its path it acts like an antenna hundreds of metres long.',
+  },
+  bandwidth: {
+    term: 'Bandwidth',
+    aka: 'B',
+    plain:
+      'The range of frequencies a radar pulse sweeps through. Wider bandwidth means sharper detail in the range direction.',
+  },
+  'range-resolution': {
+    term: 'Range and azimuth resolution',
+    plain:
+      'A radar image has two directions: range (across the flight path, set by bandwidth) and azimuth (along the flight path, set by how long the target is watched).',
+  },
+  'sar-modes': {
+    term: 'Stripmap and spotlight',
+    plain:
+      'Stripmap points the radar at a fixed angle and maps a long strip. Spotlight steers the beam to stare at one spot as the satellite passes, trading coverage for sharper detail.',
+  },
+  'incidence-angle': {
+    term: 'Incidence angle',
+    plain:
+      'The angle between the radar beam and straight up at the ground. Steep (small) angles squash range detail; shallow angles cast long radar shadows.',
+  },
+  heo: {
+    term: 'Highly elliptical orbit',
+    aka: 'HEO',
+    plain:
+      'A very stretched orbit, like Molniya, that lingers high over one region for hours. Used for watching or listening over the far north, which GEO satellites over the equator see poorly.',
+  },
+  'early-warning': {
+    term: 'Missile early warning',
+    plain:
+      'Infrared satellites, usually in GEO and HEO, that spot the heat of rocket exhausts within seconds of launch.',
+  },
+  'geo-belt': {
+    term: 'GEO belt and longitude slot',
+    plain:
+      'The ring of satellites 35,786 km above the equator. Each one sits at a fixed longitude (its slot), because it circles exactly once per sidereal day.',
+  },
+  'geo-drift': {
+    term: 'Drift orbit',
+    plain:
+      'Raising or lowering a GEO satellite slightly makes it circle a little slower or faster than Earth turns, so it drifts west or east along the belt. A cheap way to move between targets.',
+  },
+  rpo: {
+    term: 'Rendezvous and proximity operations',
+    aka: 'RPO',
+    plain:
+      'Flying one satellite close to another on purpose: to inspect, service or refuel it, or potentially to interfere. Both the US and China have done this in GEO.',
+  },
+  inspector: {
+    term: 'Inspector satellite',
+    plain:
+      'A satellite whose job is to get close to others and watch them, for example the US GSSAP satellites. In March 2026 two GSSAP craft were tracked handing over observation of China’s Shijian-29 pair from about 63 km away.',
+  },
+  sda: {
+    term: 'Space domain awareness',
+    aka: 'SDA',
+    plain:
+      'Knowing what is in orbit, where it is going and what it is doing. Ground radars, telescopes and inspector satellites all contribute.',
+  },
 } satisfies Record<string, Term>;
 
 export type TermId = keyof typeof GLOSSARY;
 
-/** Glossary sections for the bottom of the page, in reading order. Every term appears once. */
+/** Glossary sections for the tracking page, in reading order. */
 export const GLOSSARY_GROUPS: TermGroup[] = [
   {
     title: 'Orbit shape and size',
@@ -560,5 +735,49 @@ export const GLOSSARY_GROUPS: TermGroup[] = [
   {
     title: 'Radio, antennas and optics',
     terms: ['doppler', 'angular-rate', 'az-el-mount', 'refraction', 'arcminute'],
+  },
+];
+
+/** Glossary sections for the reconnaissance page. Shared terms can appear here too. */
+export const RECON_GLOSSARY_GROUPS: TermGroup[] = [
+  {
+    title: 'What spy satellites do',
+    terms: ['reconnaissance', 'phenomenology', 'imint', 'electro-optical', 'early-warning', 'sda'],
+  },
+  {
+    title: 'Seeing detail',
+    terms: ['aperture', 'wavelength', 'diffraction-limit', 'gsd', 'focal-length', 'nadir', 'swath'],
+  },
+  {
+    title: 'Low orbits and drag',
+    terms: ['leo', 'vleo', 'altitude', 'drag', 'scale-height', 'solar-cycle', 'delta-v', 'mu'],
+  },
+  {
+    title: 'Coming back often',
+    terms: [
+      'revisit',
+      'constellation',
+      'agility',
+      'ground-track',
+      'repeat-ground-track',
+      'sun-synchronous',
+      'inclination',
+      'j2',
+      'nodal-regression',
+      'period',
+      'central-angle',
+    ],
+  },
+  {
+    title: 'Radar imaging',
+    terms: ['sar', 'bandwidth', 'range-resolution', 'sar-modes', 'incidence-angle'],
+  },
+  {
+    title: 'High orbits',
+    terms: ['geo-belt', 'heo', 'molniya', 'eccentricity', 'perigee', 'apogee', 'kepler-equation'],
+  },
+  {
+    title: 'Watching other satellites',
+    terms: ['geo-drift', 'rpo', 'inspector'],
   },
 ];

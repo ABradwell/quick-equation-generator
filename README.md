@@ -122,6 +122,23 @@ lists its sources: Vallado et al.'s _Revisiting Spacetrack Report #3_ (SGP4), Ce
 on the move from TLE to OMM, Vallado's _Fundamentals of Astrodynamics_, the GENSO pass-geometry
 notes, the PREDICT manual and Bennett's refraction formula.
 
+## Spy satellites
+
+`/recon/` is a third page in the same card-and-diagram style, on reconnaissance satellites and
+the orbits they use, built from published, unclassified sources. Six sections follow the design
+trade-offs: optical resolution (diffraction limit, pixel GSD, off-nadir stretch, swath), very low
+orbits and drag (drag, density scale height, decay, station-keeping delta-v), revisit
+(sun-synchronous inclination, ground-track shift, off-nadir reach, constellations), radar
+(SAR range, ground-range, stripmap and spotlight resolution), high orbits (SIGINT footprint from
+GEO, Molniya speed and dwell) and inspection in GEO (drift rate, drift delta-v, inspection
+resolution). It has 21 equations, a primer, and a glossary that shares terms with the tracking page.
+
+Equations live in `src/lib/recon/data.ts` and diagrams in `src/lib/recon/diagrams.ts`; both card
+pages render through `src/lib/cards/page.ts`. `test/recon.test.ts` applies the same checks as the
+tracking tests. Sources include NRO's 2026 statements on its proliferated architecture, Albedo's
+Clarity-1 VLEO results, ICEYE and Umbra's 2026 radar resolution announcements, and reporting on
+GSSAP and Shijian-29 inspectors in GEO.
+
 ## Install as an app
 
 The app is a Progressive Web App, so it can be installed and used offline. In Chrome or Edge,
@@ -166,6 +183,9 @@ src/
   lib/install.ts             service worker registration and the install-app overlay
   lib/tracking/              satellite tracking page: equation data and SVG diagrams
   tracking.ts                satellite tracking page wiring (public/tracking/index.html)
+  lib/recon/                 spy satellites page: equation data and SVG diagrams
+  lib/cards/page.ts          shared card-page renderer for the tracking and spy satellite pages
+  recon.ts                   spy satellites page wiring (public/recon/index.html)
   lib/generators/*.ts        AST → Python / TypeScript / Go / Rust / Java
 docs/AST.md                  AST format shared by all of the above
 docs/EDITOR.md               visual editor design

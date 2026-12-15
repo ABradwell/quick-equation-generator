@@ -7,36 +7,37 @@
 
 import type { DiagramId } from './data.ts';
 
-const W = 320;
-const H = 200;
-const TAU = Math.PI * 2;
+export const W = 320;
+export const H = 200;
+export const TAU = Math.PI * 2;
 
 let uid = 0;
 /** A document-unique id, because the same diagram can appear on several cards. */
-const id = (name: string): string => `trk-${name}-${(uid++).toString(36)}`;
+export const id = (name: string): string => `trk-${name}-${(uid++).toString(36)}`;
 
-const f = (v: number): string => String(Math.round(v * 10) / 10);
-const pts = (list: [number, number][]): string => list.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
+export const f = (v: number): string => String(Math.round(v * 10) / 10);
+export const pts = (list: [number, number][]): string =>
+  list.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
 
-const svg = (body: string): string =>
+export const svg = (body: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="trk-svg">${body}</svg>`;
 
-const text = (x: number, y: number, s: string, cls = 'd-label', anchor = 'middle'): string =>
+export const text = (x: number, y: number, s: string, cls = 'd-label', anchor = 'middle'): string =>
   `<text x="${f(x)}" y="${f(y)}" class="${cls}" text-anchor="${anchor}">${s}</text>`;
 
 /** An italic math symbol label. */
-const sym = (x: number, y: number, s: string, anchor = 'middle'): string =>
+export const sym = (x: number, y: number, s: string, anchor = 'middle'): string =>
   text(x, y, s, 'd-sym', anchor);
 
-const earth = (cx: number, cy: number, r: number): string =>
+export const earth = (cx: number, cy: number, r: number): string =>
   `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" class="d-earth"/>` +
   `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r)}" ry="${f(r * 0.35)}" class="d-earth-line"/>`;
 
-const dot = (x: number, y: number, cls = 'd-sat', r = 4): string =>
+export const dot = (x: number, y: number, cls = 'd-sat', r = 4): string =>
   `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" class="${cls}"/>`;
 
 /** Solve Kepler's equation by Newton iteration (diagram geometry only). */
-function eccentricAnomaly(M: number, e: number): number {
+export function eccentricAnomaly(M: number, e: number): number {
   let E = e < 0.8 ? M : Math.PI;
   for (let k = 0; k < 30; k++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
   return E;
@@ -47,7 +48,7 @@ function eccentricAnomaly(M: number, e: number): number {
  * the satellite at its real (Keplerian) speed: fast at perigee, slow at apogee.
  * The focus (Earth) is at (fx, fy) and perigee points along `rot` radians.
  */
-function keplerPoints(
+export function keplerPoints(
   fx: number,
   fy: number,
   a: number,
@@ -71,17 +72,24 @@ function keplerPoints(
 }
 
 /** A satellite that follows `points` in `dur` seconds, at equal time per step. */
-const movingSat = (points: [number, number][], dur: number, cls = 'd-sat', r = 4): string =>
+export const movingSat = (points: [number, number][], dur: number, cls = 'd-sat', r = 4): string =>
   `<circle r="${r}" class="${cls}" cx="0" cy="0">` +
   `<animateMotion dur="${dur}s" repeatCount="indefinite" calcMode="linear" values="${points
     .map(([x, y]) => `${f(x)},${f(y)}`)
     .join(';')}"/></circle>`;
 
-const closedPath = (points: [number, number][]): string =>
+export const closedPath = (points: [number, number][]): string =>
   `M${points.map(([x, y]) => `${f(x)},${f(y)}`).join('L')}Z`;
 
 /** An angle arc of radius r at (cx, cy) from a0 to a1 (radians, maths convention, y up). */
-function arc(cx: number, cy: number, r: number, a0: number, a1: number, cls = 'd-arc'): string {
+export function arc(
+  cx: number,
+  cy: number,
+  r: number,
+  a0: number,
+  a1: number,
+  cls = 'd-arc',
+): string {
   const x0 = cx + r * Math.cos(a0);
   const y0 = cy - r * Math.sin(a0);
   const x1 = cx + r * Math.cos(a1);
@@ -91,10 +99,10 @@ function arc(cx: number, cy: number, r: number, a0: number, a1: number, cls = 'd
   return `<path d="M${f(x0)},${f(y0)}A${f(r)},${f(r)} 0 ${large} ${sweep} ${f(x1)},${f(y1)}" class="${cls}"/>`;
 }
 
-const line = (x1: number, y1: number, x2: number, y2: number, cls = 'd-line'): string =>
+export const line = (x1: number, y1: number, x2: number, y2: number, cls = 'd-line'): string =>
   `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" class="${cls}"/>`;
 
-const arrowDefs = (name: string): string =>
+export const arrowDefs = (name: string): string =>
   `<defs><marker id="${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">` +
   `<path d="M0,0L10,5L0,10z" class="d-arrowhead"/></marker></defs>`;
 

@@ -2202,6 +2202,64 @@ input {
   stroke: #fff;
   stroke-width: 1;
 }
+/* Spy satellites page */
+.trk-svg .d-craft {
+  fill: var(--d-hot);
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+.trk-svg .d-panel {
+  fill: rgb(111 163 255 / 0.55);
+  stroke: var(--d-accent);
+  stroke-width: 0.8;
+}
+.trk-svg .d-ground {
+  fill: rgb(90 169 214 / 0.14);
+  stroke: rgb(90 169 214 / 0.5);
+  stroke-width: 1;
+}
+.trk-svg .d-mirror {
+  fill: rgb(231 234 240 / 0.85);
+  stroke: var(--d-ink);
+  stroke-width: 0.8;
+}
+.trk-svg .d-blur {
+  fill: var(--d-hot);
+  fill-opacity: 0.45;
+}
+.trk-svg .d-pixel {
+  fill: rgb(255 207 110 / 0.22);
+  stroke: var(--d-hot);
+  stroke-width: 1;
+}
+.trk-svg .d-air-dot {
+  fill: var(--d-muted);
+  fill-opacity: 0.7;
+}
+.trk-svg .d-band {
+  fill: rgb(111 163 255 / 0.18);
+  stroke: none;
+}
+.trk-svg .d-air-ring {
+  fill: none;
+  stroke: rgb(141 151 170 / 0.5);
+  stroke-width: 6;
+}
+.trk-svg .d-sun {
+  fill: #ffd76a;
+  stroke: #ffefb0;
+  stroke-width: 1;
+}
+.trk-svg .d-pulse {
+  fill: none;
+  stroke: var(--d-accent);
+  stroke-width: 1.4;
+}
+.trk-svg .d-dish {
+  fill: rgb(231 234 240 / 0.2);
+  stroke: var(--d-ink);
+  stroke-width: 1.2;
+}
 .trk-svg .d-sat-ghost {
   fill: none;
   stroke: var(--d-hot);
@@ -2473,6 +2531,9 @@ input {
   grid-template-columns: 2.4em minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
+}
+.trk-elements-wide li {
+  grid-template-columns: 3.8em minmax(0, 1fr);
 }
 .trk-elements .trk-var {
   color: var(--accent);
