@@ -101,7 +101,7 @@ const arrowDefs = (name: string): string =>
 // ------------------------------------------------------------------ diagrams
 
 function orbitSize(): string {
-  const cx = 160;
+  const cx = 124;
   const cy = 100;
   const orbits = [
     { r: 36, dur: 3, label: 'LEO · 15.5 rev/day' },
@@ -120,11 +120,11 @@ function orbitSize(): string {
   }
   body += line(cx, cy, cx + 90 * Math.cos(-0.5), cy - 90 * Math.sin(-0.5), 'd-guide-accent');
   body += sym(cx + 52, cy + 38, 'a');
-  body += text(10, 22, 'faster mean motion', 'd-label-muted', 'start');
-  body += text(10, 36, '→ smaller orbit', 'd-label-muted', 'start');
   orbits.forEach((o, k) => {
-    body += text(310, 150 + k * 16, o.label, 'd-label-small', 'end');
+    body += text(312, 30 + k * 16, o.label, 'd-label-small', 'end');
   });
+  body += text(312, 150, 'faster mean motion', 'd-label-muted', 'end');
+  body += text(312, 164, '→ smaller orbit', 'd-label-muted', 'end');
   return svg(body);
 }
 

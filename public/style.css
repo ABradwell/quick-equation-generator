@@ -1964,6 +1964,7 @@ input {
 .trk-main {
   grid-area: main;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   min-width: 0;
 }
@@ -2417,6 +2418,21 @@ input {
   }
   .top {
     flex-wrap: wrap;
+  }
+  /* One swipeable row of steps instead of a wrapped list with stray arrows. */
+  .trk-pipeline {
+    padding: 10px 0;
+  }
+  .trk-pipeline ol {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 12px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .trk-pipeline li {
+    flex: none;
+    scroll-snap-align: start;
   }
 }
 @media (max-width: 400px) {

@@ -5,7 +5,7 @@
 // is served instead. The page posts the URLs it has already loaded (see src/lib/install.ts),
 // so the whole app is cached after the first visit, not only what the worker saw itself.
 
-const CACHE = 'equation-converter-v2';
+const CACHE = 'equation-converter-v3';
 const SHELL = [
   '/',
   '/style.css',
@@ -60,8 +60,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (!cacheable(url)) return;
 
+  // Sub-resources bypass the HTTP cache (`no-cache` revalidates with the server, a cheap 304
+  // when nothing changed), so a deploy never leaves new HTML running old scripts. Page
+  // navigations must keep the original request, which can't take options.
+  const network =
+    request.mode === 'navigate' ? fetch(request) : fetch(request, { cache: 'no-cache' });
   event.respondWith(
-    fetch(request)
+    network
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
