@@ -13,6 +13,7 @@ import { createGraph, createContour, iterationCost, fmtValue } from './lib/graph
 import { NOTEBOOK_ENTRIES } from './lib/notebook/data.ts';
 import { createNotebook } from './lib/notebook/view.ts';
 import type { Notebook } from './lib/notebook/view.ts';
+import { registerServiceWorker, setupInstall } from './lib/install.ts';
 
 const HISTORY_KEY = 'equation-converter:history';
 const LANG_KEY = 'equation-converter:language';
@@ -901,3 +902,17 @@ renderExamples();
     els.input.select();
   }
 }
+
+// ------------------------------------------------------------ install as app
+
+registerServiceWorker();
+setupInstall(
+  {
+    button: $<HTMLButtonElement>('#install'),
+    overlay: $('#install-overlay'),
+    text: $('#install-text'),
+    accept: $<HTMLButtonElement>('#install-accept'),
+    dismiss: $<HTMLButtonElement>('#install-dismiss'),
+  },
+  store,
+);

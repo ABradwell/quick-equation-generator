@@ -101,6 +101,20 @@ generates code in every language, and reproduces a known reference value from it
 Equations were selected with reference to [physics.info](https://physics.info/equations/) and
 standard astrodynamics texts.
 
+## Install as an app
+
+The app is a Progressive Web App, so it can be installed and used offline. In Chrome or Edge,
+an **Install app** button appears in the header and a small overlay offers to install it a few
+seconds after the page loads ("Not now" hides the overlay for 14 days; the header button
+stays). On iPhone and iPad the overlay explains Safari's Share → **Add to Home Screen**. Once
+installed, it opens in its own window from the dock, Start menu or home screen.
+
+`public/manifest.webmanifest` describes the app, `public/icons/` holds its icons, and
+`public/sw.js` is the service worker: it fetches from the network first, so a new deploy shows
+up on the next load, and falls back to the cached copy when offline. `src/lib/install.ts`
+registers it and drives the install button and overlay. Installing needs HTTPS or
+`localhost`, so `pnpm start` works for trying it locally.
+
 ## Deployment (Vercel)
 
 The app is static files only. Vercel installs the dev dependencies with pnpm (from `pnpm-lock.yaml`), runs `pnpm build` to
@@ -128,6 +142,7 @@ src/
   lib/render.ts              AST → typeset HTML preview
   lib/editor/                visual editor: model, latex, tree, view, palette, util
   lib/notebook/              physics notebook: equation data, search, panel
+  lib/install.ts             service worker registration and the install-app overlay
   lib/generators/*.ts        AST → Python / TypeScript / Go / Rust / Java
 docs/AST.md                  AST format shared by all of the above
 docs/EDITOR.md               visual editor design
