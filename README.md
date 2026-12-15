@@ -109,8 +109,9 @@ anomaly, Kepler's equation, J₂ drift), rotate into Earth-fixed coordinates wit
 place the station on the WGS 84 ellipsoid, compute azimuth, elevation and range, work out
 coverage and pass length, then correct for Doppler, mount speed and refraction.
 
-Each of the 24 equations has a small animated diagram showing where it sits in the geometry, a
-note on how trackers use it, an editable worked example, and **Open in converter**, which loads
+The page opens with a short primer on orbits for newcomers and ends with a plain-English
+glossary of 77 terms (`src/lib/tracking/glossary.ts`). Each of the 24 equations has a small animated diagram showing where it sits in the geometry, a
+note on how trackers use it, the key terms it relies on explained in plain English, an editable worked example, and **Open in converter**, which loads
 it into the main page (with its example values) to generate code. Angles are in radians; type
 `51.64*pi/180` to enter degrees.
 

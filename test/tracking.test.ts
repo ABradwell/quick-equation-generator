@@ -7,7 +7,8 @@ import { LANGUAGES } from '../src/lib/generators/index.ts';
 import { foldScientific, walk } from '../src/lib/generators/shared.ts';
 import { formatInput } from '../src/lib/notebook/model.ts';
 import { TRACKING, TRACKING_ENTRIES, TRACKING_SOURCES } from '../src/lib/tracking/data.ts';
-import { DIAGRAMS } from '../src/lib/tracking/diagrams.ts';
+import { DIAGRAMS, elementsDiagram } from '../src/lib/tracking/diagrams.ts';
+import { GLOSSARY, GLOSSARY_GROUPS } from '../src/lib/tracking/glossary.ts';
 
 const close = (actual: number, expected: number, tol: number) =>
   Math.abs(actual - expected) <= tol * Math.max(Math.abs(expected), Number.MIN_VALUE);
@@ -76,4 +77,19 @@ test("the series solution satisfies Kepler's equation for near-circular orbits",
       assert.ok(Math.abs(E - ecc * Math.sin(E) - M) < 1e-5, `e=${ecc} M=${M}`);
     }
   }
+});
+
+test('glossary: every term is grouped once, explained, and every card term exists', () => {
+  const grouped = GLOSSARY_GROUPS.flatMap((g) => g.terms);
+  assert.equal(new Set(grouped).size, grouped.length, 'no term in two groups');
+  assert.deepEqual([...grouped].sort(), Object.keys(GLOSSARY).sort(), 'every term is grouped');
+  for (const [id, t] of Object.entries(GLOSSARY)) {
+    assert.ok(t.term.trim() && t.plain.trim().length > 20, `${id} has an explanation`);
+  }
+  for (const entry of TRACKING_ENTRIES) {
+    assert.ok(entry.terms.length >= 2, `${entry.id} explains its terms`);
+    assert.equal(new Set(entry.terms).size, entry.terms.length, `${entry.id}: no duplicate terms`);
+    for (const id of entry.terms) assert.ok(id in GLOSSARY, `${entry.id}: unknown term ${id}`);
+  }
+  assert.match(elementsDiagram(), /^<svg [^>]*viewBox=.*<\/svg>$/s);
 });

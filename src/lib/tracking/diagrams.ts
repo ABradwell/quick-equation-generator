@@ -616,6 +616,61 @@ function refraction(): string {
   return svg(body);
 }
 
+/** The primer's picture: an inclined orbit crossing the equator, with i, the nodes and perigee. */
+export function elementsDiagram(): string {
+  const cx = 160;
+  const cy = 108;
+  const eq = { rx: 130, ry: 30 };
+  const tilt = (-24 * Math.PI) / 180;
+  const orb = { rx: 122, ry: 44 };
+  const orbitPoint = (t: number): [number, number] => {
+    const x = orb.rx * Math.cos(t);
+    const y = orb.ry * Math.sin(t);
+    return [
+      cx + x * Math.cos(tilt) - y * Math.sin(tilt),
+      cy + x * Math.sin(tilt) + y * Math.cos(tilt),
+    ];
+  };
+  // Nodes: where the orbit crosses the equator ellipse (sampled).
+  const inside = (p: [number, number]) =>
+    ((p[0] - cx) / eq.rx) ** 2 + ((p[1] - cy) / eq.ry) ** 2 - 1;
+  const nodes: [number, number][] = [];
+  const ring: [number, number][] = [];
+  let prev = orbitPoint(0);
+  for (let k = 1; k <= 720; k++) {
+    const p = orbitPoint((k / 720) * TAU);
+    ring.push(p);
+    // Crossing the equatorial plane: the orbit point passes the line y = cy on the ellipse rim.
+    if ((prev[1] - cy) * (p[1] - cy) <= 0 && Math.abs(inside(p)) < 0.6) nodes.push(p);
+    prev = p;
+  }
+  const [asc, desc] = [nodes[0] ?? orbitPoint(0), nodes[1] ?? orbitPoint(Math.PI)];
+  let body = `<ellipse cx="${cx}" cy="${cy}" rx="${eq.rx}" ry="${eq.ry}" class="d-equator"/>`;
+  body += earth(cx, cy, 26);
+  body += `<path d="${closedPath(ring)}" class="d-orbit"/>`;
+  body += line(asc[0], asc[1], desc[0], desc[1], 'd-guide');
+  body += dot(asc[0], asc[1], 'd-node', 4);
+  body += dot(desc[0], desc[1], 'd-node-ghost', 3.5);
+  const right = asc[0] > desc[0] ? asc : desc;
+  body += arc(right[0], right[1], 26, Math.PI - 0.02, Math.PI + 0.42, 'd-arc-accent');
+  body += sym(right[0] - 36, right[1] + 18, 'i');
+  body += text(right[0] + 4, right[1] + 30, 'ascending node', 'd-label-small', 'middle');
+  body += text(cx - eq.rx + 4, cy + eq.ry + 14, 'equator', 'd-label-small', 'start');
+  const peri = orbitPoint(-0.35 * Math.PI);
+  body += dot(peri[0], peri[1], 'd-point', 3.5);
+  body += text(peri[0] + 6, peri[1] - 6, 'perigee', 'd-label-small', 'start');
+  body += movingSat(keplerRing(orbitPoint), 9);
+  body += text(12, 20, 'orbital plane tilted by i to the equator', 'd-label', 'start');
+  return svg(body);
+}
+
+/** Points round a closed curve at equal parameter steps, for a steady moving satellite. */
+function keplerRing(point: (t: number) => [number, number]): [number, number][] {
+  const out: [number, number][] = [];
+  for (let k = 0; k <= 96; k++) out.push(point((k / 96) * TAU));
+  return out;
+}
+
 export const DIAGRAMS: Record<DiagramId, () => string> = {
   'orbit-size': orbitSize,
   apsides,
