@@ -46,6 +46,9 @@ export interface NotebookTopic {
   entries: NotebookEntry[];
 }
 
+import { TRACKING } from '../tracking/data.ts';
+import { RECON } from '../recon/data.ts';
+
 const r = String.raw;
 
 /** Constants that entries inline as numbers. Names match the header above. */
@@ -1358,6 +1361,54 @@ export const NOTEBOOK: NotebookTopic[] = [
     ],
   },
 ];
+
+/**
+ * The tracking and spy satellite pages' equations, as notebook topics, so each can be opened and
+ * turned into code from the converter. Ids get a prefix because the pages' ids are only unique
+ * per page. The page-only fields (diagram, terms, caption) are dropped.
+ */
+function fromCards(
+  id: string,
+  title: string,
+  stages: { entries: NotebookEntry[] }[],
+): NotebookTopic {
+  return {
+    id,
+    title,
+    entries: stages.flatMap((stage) =>
+      stage.entries.map(
+        ({
+          id: entryId,
+          title,
+          src,
+          about,
+          vars,
+          example,
+          expect,
+          tol,
+          exampleNote,
+          constants,
+        }) => ({
+          id: `${id}-${entryId}`,
+          title,
+          src,
+          about,
+          vars,
+          example,
+          expect,
+          tol,
+          exampleNote,
+          constants,
+        }),
+      ),
+    ),
+  };
+}
+
+NOTEBOOK.push(
+  fromCards('tracking', 'Satellite tracking', TRACKING),
+  fromCards('recon', 'Spy satellites', RECON),
+);
 
 /** Every entry with its topic, in display order. */
 export const NOTEBOOK_ENTRIES: (NotebookEntry & { topic: string })[] = NOTEBOOK.flatMap((t) =>
