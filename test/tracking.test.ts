@@ -8,7 +8,7 @@ import { foldScientific, walk } from '../src/lib/generators/shared.ts';
 import { formatInput } from '../src/lib/notebook/model.ts';
 import { TRACKING, TRACKING_ENTRIES, TRACKING_SOURCES } from '../src/lib/tracking/data.ts';
 import { DIAGRAMS, elementsDiagram } from '../src/lib/tracking/diagrams.ts';
-import { GLOSSARY, GLOSSARY_GROUPS } from '../src/lib/tracking/glossary.ts';
+import { GLOSSARY, GLOSSARY_GROUPS, RECON_GLOSSARY_GROUPS } from '../src/lib/tracking/glossary.ts';
 
 const close = (actual: number, expected: number, tol: number) =>
   Math.abs(actual - expected) <= tol * Math.max(Math.abs(expected), Number.MIN_VALUE);
@@ -80,9 +80,13 @@ test("the series solution satisfies Kepler's equation for near-circular orbits",
 });
 
 test('glossary: every term is grouped once, explained, and every card term exists', () => {
-  const grouped = GLOSSARY_GROUPS.flatMap((g) => g.terms);
-  assert.equal(new Set(grouped).size, grouped.length, 'no term in two groups');
-  assert.deepEqual([...grouped].sort(), Object.keys(GLOSSARY).sort(), 'every term is grouped');
+  for (const groups of [GLOSSARY_GROUPS, RECON_GLOSSARY_GROUPS]) {
+    const grouped = groups.flatMap((g) => g.terms);
+    assert.equal(new Set(grouped).size, grouped.length, 'no term in two groups of one page');
+    for (const id of grouped) assert.ok(id in GLOSSARY, `grouped term ${id} exists`);
+  }
+  const shown = new Set([GLOSSARY_GROUPS, RECON_GLOSSARY_GROUPS].flat().flatMap((g) => g.terms));
+  assert.deepEqual([...shown].sort(), Object.keys(GLOSSARY).sort(), 'every term is on a page');
   for (const [id, t] of Object.entries(GLOSSARY)) {
     assert.ok(t.term.trim() && t.plain.trim().length > 20, `${id} has an explanation`);
   }

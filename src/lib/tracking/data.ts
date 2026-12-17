@@ -12,8 +12,7 @@
 //   μ = 3.986004418·10¹⁴ m³/s², a = 6378137 m, e² = 6.69437999014·10⁻³, J₂ = 1.08262668·10⁻³.
 // - Eccentricity is `ecc`, because `e` always means Euler's number.
 
-import type { NotebookEntry } from '../notebook/data.ts';
-import type { TermId } from './glossary.ts';
+import type { CardEntry, CardStage, Source } from '../cards/page.ts';
 
 /** Which picture explains the entry. Drawn by src/lib/tracking/diagrams.ts. */
 export type DiagramId =
@@ -35,25 +34,11 @@ export type DiagramId =
   | 'rate'
   | 'refraction';
 
-export interface TrackingEntry extends NotebookEntry {
-  /** How a ground station uses this equation. */
-  use: string;
-  /** Unit of the result, shown next to it. */
-  unit: string;
+export interface TrackingEntry extends CardEntry {
   diagram: DiagramId;
-  /** Words a newcomer needs explained, in the order they meet them (see glossary.ts). */
-  terms: TermId[];
-  /** One line under the diagram saying what to look at. */
-  caption: string;
 }
 
-export interface TrackingStage {
-  id: string;
-  title: string;
-  /** What this stage turns into what. */
-  lead: string;
-  entries: TrackingEntry[];
-}
+export type TrackingStage = CardStage<TrackingEntry>;
 
 const r = String.raw;
 const PI = Math.PI;
@@ -584,7 +569,7 @@ export const TRACKING_ENTRIES: (TrackingEntry & { stage: string })[] = TRACKING.
 );
 
 /** Literature the page is based on, shown at the bottom. */
-export const TRACKING_SOURCES: { title: string; url: string; note: string }[] = [
+export const TRACKING_SOURCES: Source[] = [
   {
     title: 'Vallado, Crawford, Hujsak & Kelso, “Revisiting Spacetrack Report #3” (AIAA 2006-6753)',
     url: 'https://celestrak.org/publications/AIAA/2006-6753/',

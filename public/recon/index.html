@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Spy satellites and the orbits they use: the physics of imaging resolution, very low orbits, revisit, radar, listening and inspection, each with a diagram and a worked example."
+    />
+    <title>Spy satellites · Equation Converter</title>
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" sizes="any" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Equations" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/recon.js"></script>
+  </head>
+  <body>
+    <div class="app trk-app">
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">ƒ</span>
+          <div>
+            <h1>Spy satellites</h1>
+            <p>What reconnaissance satellites see, and why each one flies the orbit it does.</p>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="Pages">
+          <a href="/">Converter</a>
+          <a href="/tracking/">Satellite tracking</a>
+          <a href="/recon/" aria-current="page">Spy satellites</a>
+        </nav>
+        <button type="button" class="btn install-btn" id="install" hidden>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path
+              d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 11v2.5h11V11"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Install app
+        </button>
+      </header>
+
+      <main class="trk-main" id="recon"></main>
+    </div>
+
+    <section
+      class="install-overlay"
+      id="install-overlay"
+      role="dialog"
+      aria-labelledby="install-title"
+      aria-describedby="install-text"
+      hidden
+    >
+      <img class="install-icon" src="/icons/icon-192.png" alt="" width="48" height="48" />
+      <div class="install-copy">
+        <h2 id="install-title">Install Equation Converter</h2>
+        <p id="install-text"></p>
+        <div class="install-actions">
+          <button type="button" class="btn install-accept" id="install-accept">Install</button>
+          <button type="button" class="btn btn-quiet install-dismiss" id="install-dismiss">
+            Not now
+          </button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

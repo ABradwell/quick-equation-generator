@@ -12,6 +12,7 @@ import { isIncomplete } from './lib/editor/util.ts';
 import { createGraph, createContour, iterationCost, fmtValue } from './lib/graph.ts';
 import { NOTEBOOK_ENTRIES } from './lib/notebook/data.ts';
 import { TRACKING_ENTRIES } from './lib/tracking/data.ts';
+import { RECON_ENTRIES } from './lib/recon/data.ts';
 import { createNotebook } from './lib/notebook/view.ts';
 import type { Notebook } from './lib/notebook/view.ts';
 import { registerServiceWorker, setupInstall } from './lib/install.ts';
@@ -407,7 +408,8 @@ function genMeta(): GenMeta {
   const source = currentText();
   const entry =
     NOTEBOOK_ENTRIES.find((e) => e.src === source) ??
-    TRACKING_ENTRIES.find((e) => e.src === source);
+    TRACKING_ENTRIES.find((e) => e.src === source) ??
+    RECON_ENTRIES.find((e) => e.src === source);
   if (!entry) return { source };
   const { title, about, vars, example, expect, exampleNote, constants } = entry;
   return { source, title, about, vars, example, expect, exampleNote, constants };
