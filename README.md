@@ -83,10 +83,11 @@ typeset. While slots are still empty you see "Keep typing..." instead of an erro
 
 ## Physics notebook
 
-Below the editor is a notebook of 110 pre-built equations for space and physics work:
+Below the editor is a notebook of 156 pre-built equations for space and physics work:
 kinematics, forces, energy, gravitation, orbital mechanics (vis-viva, Hohmann transfers,
 Kepler's equation), rocket propulsion (Tsiolkovsky, thrust, nozzle exhaust velocity),
-atmosphere and reentry, rotation, relativity, heat and radiation, and signals. Search it or
+atmosphere and reentry, rotation, relativity, heat and radiation, signals, and every equation
+from the satellite tracking and spy satellite pages (one topic each). Search it or
 filter by topic, and choose an equation to load it with worked example values in the Evaluate
 panel, for example Earth's escape velocity or a LEO to GEO transfer. Each card's **Symbols**
 list gives every parameter's meaning and SI unit.
@@ -131,7 +132,7 @@ orbits and drag (drag, density scale height, decay, station-keeping delta-v), re
 (sun-synchronous inclination, ground-track shift, off-nadir reach, constellations), radar
 (SAR range, ground-range, stripmap and spotlight resolution), high orbits (SIGINT footprint from
 GEO, Molniya speed and dwell) and inspection in GEO (drift rate, drift delta-v, inspection
-resolution). It has 21 equations, a primer, and a glossary that shares terms with the tracking page.
+resolution). It has 22 equations, a primer, and a glossary that shares terms with the tracking page.
 
 Equations live in `src/lib/recon/data.ts` and diagrams in `src/lib/recon/diagrams.ts`; both card
 pages render through `src/lib/cards/page.ts`. `test/recon.test.ts` applies the same checks as the
